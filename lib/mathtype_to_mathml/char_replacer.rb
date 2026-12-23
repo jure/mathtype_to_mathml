@@ -343,6 +343,8 @@ module MathTypeToMathML
       if char.xpath("variation = 'textmode'")
         replacement = replacement[1][:textmode] || DEFAULT_TEXTMODE
         xml = replacement_xml(replacement, char)
+        # embellishment.xsl can only select elements, not bare text
+        xml = "<mtext>#{xml}</mtext>" if char.parent.name == "embell"
       else
         replacement = replacement[1][:mathmode] || DEFAULT_MATHMODE
         xml = replacement_xml(replacement, char)
