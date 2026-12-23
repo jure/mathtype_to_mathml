@@ -14,7 +14,6 @@ module MathTypeToMathML
     UNSUPPORTED = "Unsupported (Char)"
 
     DEFAULT_TEXTMODE = "(Char)"
-    DEFAULT_MATHMODE = "<mi>(Char)<mi>"
 
     REPLACEMENTS = {
       0x0021 => { # Exclamation mark
@@ -344,7 +343,8 @@ module MathTypeToMathML
         replacement = replacement[1][:textmode] || DEFAULT_TEXTMODE
         xml = replacement_xml(replacement, char)
       else
-        replacement = replacement[1][:mathmode] || DEFAULT_MATHMODE
+        # Ranges without a mathmode replacement are translated in char.xsl
+        replacement = replacement[1][:mathmode] or return
         xml = replacement_xml(replacement, char)
       end
 
