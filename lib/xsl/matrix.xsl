@@ -32,48 +32,49 @@ matelem/last/r   = "<(ns)mtd columnalign='right'>$+$n#$-$n</(ns)mtd>";
     version="1.0">
 
     <!-- Matrices TODO -->
+    <!-- Cells are stored row by row, so a new row starts every "cols" cells -->
     <xsl:template match="matrix[h_just='left']">
         <mtable columnalign="left">
-            <xsl:variable name="rows" select="number(rows)"/>
-            <xsl:apply-templates select="(slot | pile)[position() mod $rows = 1]" mode="rows-left" />
+            <xsl:variable name="cols" select="number(cols)"/>
+            <xsl:apply-templates select="(slot | pile)[(position() - 1) mod $cols = 0]" mode="rows-left" />
         </mtable>
     </xsl:template>
 
     <xsl:template match="matrix[h_just='center']">
         <mtable>
-            <xsl:variable name="rows" select="number(rows)"/>
-            <xsl:apply-templates select="(slot | pile)[position() mod $rows = 1]" mode="rows-center" />
+            <xsl:variable name="cols" select="number(cols)"/>
+            <xsl:apply-templates select="(slot | pile)[(position() - 1) mod $cols = 0]" mode="rows-center" />
         </mtable>
     </xsl:template>
 
     <xsl:template match="matrix[h_just='right']">
         <mtable columnalign="right">
-            <xsl:variable name="rows" select="number(rows)"/>
-            <xsl:apply-templates select="(slot | pile)[position() mod $rows = 1]" mode="rows-right" />
+            <xsl:variable name="cols" select="number(cols)"/>
+            <xsl:apply-templates select="(slot | pile)[(position() - 1) mod $cols = 0]" mode="rows-right" />
         </mtable>
     </xsl:template>
 
     <xsl:template match="slot | pile" mode="rows-left">
-        <xsl:variable name="rows" select="number(parent::*/rows)"/>
+        <xsl:variable name="cols" select="number(parent::*/cols)"/>
         <mtr columnalign="left">
             <xsl:apply-templates select="." mode="columns-left" />
-            <xsl:apply-templates select="(following-sibling::slot | following-sibling::pile)[position() &lt; $rows]" mode="columns-left" />
+            <xsl:apply-templates select="(following-sibling::slot | following-sibling::pile)[position() &lt; $cols]" mode="columns-left" />
         </mtr>
     </xsl:template>
 
     <xsl:template match="slot | pile" mode="rows-center">
-        <xsl:variable name="rows" select="number(parent::*/rows)"/>
+        <xsl:variable name="cols" select="number(parent::*/cols)"/>
         <mtr columnalign="center">
             <xsl:apply-templates select="." mode="columns-center" />
-            <xsl:apply-templates select="(following-sibling::slot | following-sibling::pile)[position() &lt; $rows]" mode="columns-center" />
+            <xsl:apply-templates select="(following-sibling::slot | following-sibling::pile)[position() &lt; $cols]" mode="columns-center" />
         </mtr>
     </xsl:template>
 
     <xsl:template match="slot | pile" mode="rows-right">
-        <xsl:variable name="rows" select="number(parent::*/rows)"/>
+        <xsl:variable name="cols" select="number(parent::*/cols)"/>
         <mtr columnalign="right">
             <xsl:apply-templates select="." mode="columns-right" />
-            <xsl:apply-templates select="(following-sibling::slot | following-sibling::pile)[position() &lt; $rows]" mode="columns-right" />
+            <xsl:apply-templates select="(following-sibling::slot | following-sibling::pile)[position() &lt; $cols]" mode="columns-right" />
         </mtr>
     </xsl:template>
 
