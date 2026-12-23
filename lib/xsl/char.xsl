@@ -623,47 +623,47 @@
 
     <!-- COMBINING TILDE TWO SPACE -->
     <xsl:template match="char[mt_code_value='0xEE04' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x02DC;</mo>
+        <mo stretchy='true'>&#x02DC;</mo>
     </xsl:template>
 
     <!-- COMBINING TILDE THREE SPACE -->
     <xsl:template match="char[mt_code_value='0xEE05' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x02DC;</mo>
+        <mo stretchy='true'>&#x02DC;</mo>
     </xsl:template>
 
     <!-- COMBINING TILDE FOUR SPACE -->
     <xsl:template match="char[mt_code_value='0xEE06' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x02DC;</mo>
+        <mo stretchy='true'>&#x02DC;</mo>
     </xsl:template>
 
     <!-- COMBINING CIRCUMFLEX TWO SPACE -->
     <xsl:template match="char[mt_code_value='0xEE07' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x005E;</mo>
+        <mo stretchy='true'>&#x005E;</mo>
     </xsl:template>
 
     <!-- COMBINING CIRCUMFLEX THREE SPACE -->
     <xsl:template match="char[mt_code_value='0xEE08' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x005E;</mo>
+        <mo stretchy='true'>&#x005E;</mo>
     </xsl:template>
 
     <!-- COMBINING CIRCUMFLEX FOUR SPACE -->
     <xsl:template match="char[mt_code_value='0xEE09' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x005E;</mo>
+        <mo stretchy='true'>&#x005E;</mo>
     </xsl:template>
 
     <!-- COMBINING ARC TWO SPACE -->
     <xsl:template match="char[mt_code_value='0xEE0A' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x2322;</mo>
+        <mo stretchy='true'>&#x2322;</mo>
     </xsl:template>
 
     <!-- COMBINING ARC THREE SPACE -->
     <xsl:template match="char[mt_code_value='0xEE0B' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x2322;</mo>
+        <mo stretchy='true'>&#x2322;</mo>
     </xsl:template>
 
     <!-- COMBINING ARC FOUR SPACE -->
     <xsl:template match="char[mt_code_value='0xEE0C' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x2322;</mo>
+        <mo stretchy='true'>&#x2322;</mo>
     </xsl:template>
 
     <!-- QUADRUPLE PRIME -->
