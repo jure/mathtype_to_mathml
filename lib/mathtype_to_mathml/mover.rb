@@ -90,7 +90,9 @@ module MathTypeToMathML
 
         node = Nokogiri::XML::Node.new "slot", mathtype
 
-        if siblings.last.xpath(CLOSE_PAREN)
+        if siblings.empty?
+          # Nothing to attach to, so the script gets an empty base
+        elsif siblings.last.xpath(CLOSE_PAREN)
           siblings = siblings.reverse.take_while do |sibling|
             !sibling.next_element.xpath(OPEN_PAREN)
           end.reverse
@@ -112,7 +114,9 @@ module MathTypeToMathML
 
         node = Nokogiri::XML::Node.new "slot", mathtype
 
-        if siblings.first.xpath(OPEN_PAREN)
+        if siblings.empty?
+          # Nothing to attach to, so the script gets an empty base
+        elsif siblings.first.xpath(OPEN_PAREN)
           siblings = siblings.reverse.take_while do |sibling|
             !sibling.next_element.xpath(CLOSE_PAREN)
           end.reverse
